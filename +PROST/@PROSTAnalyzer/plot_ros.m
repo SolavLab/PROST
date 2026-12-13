@@ -34,6 +34,8 @@ function fig = plot_ros(obj, who_to_plot, opts, save_opts)
 %   overwrite - whether to replace an existing file with the same name instead
 %               of saving a new file with an incremented "_a", "_b", ... suffix.
 %               Ignored when append is on. Default: false.
+%   figures_folder - the folder to save the figures in, under the sub-folder
+%                    of this plot. Default: "" (<toolbox root>/figures/ROS Analysis).
 % Output :
 %   fig - array of figure handles of all the created plots.
 
@@ -50,6 +52,7 @@ function fig = plot_ros(obj, who_to_plot, opts, save_opts)
         save_opts.file_type      (1, :) string {mustBeMember(save_opts.file_type, ["fig" "jpg"  "jpeg" "png" "tif" "tiff" "tiffn" "gif" "pdf" "emf" "meta" "eps" "epsc" "eps2" "epsc2" "svg"])} = "fig"
         save_opts.prepare        (1, 1) matlab.lang.OnOffSwitchState = true
         save_opts.prepare_options = struct([])
+        save_opts.figures_folder (1, 1) string = ""
     end
 
     % Prep Input Arguments
@@ -241,7 +244,7 @@ function fig = plot_ros(obj, who_to_plot, opts, save_opts)
                 % Save figures
                 if ~show
                     drawnow
-                    figure_path = fullfile(obj.Toolbox_root, "figures/ROS Analysis/ROS Plots");
+                    figure_path = figures_path(save_opts.figures_folder, "ROS Plots");
                     PROST.utils.save_figure(fig(fig_counter), figure_path, file_type=file_type, append=append, overwrite=overwrite, prepare=prepare, prepare_options=prep_options);
                     fprintf("Saved figure...\n")
                 end

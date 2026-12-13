@@ -101,7 +101,7 @@ The scripts start with `clearvars -except ...` so that `Dataset_N` and `PROSTAna
 ## Pipeline
 
 1. **Build**: `example_datasets/DatasetN/build_Dataset_N.m` converts each published source dataset into a `Dataset_N.mat` struct ([DATASET_FORMAT.md](DATASET_FORMAT.md)).
-2. **Ingest**: `PROST.PROSTAnalyzer(load_list, toolbox_root)` copies each participant into `DataRecords`. It transforms every step's CoP into the shank frame and builds `SummaryTable`.
+2. **Ingest**: `PROST.PROSTAnalyzer(load_list)` copies each participant into `DataRecords`. It transforms every step's CoP into the shank frame and builds `SummaryTable`.
 3. **Clean**: `clean_data` applies an exclusion list (`PROSTDatasetList`) and flags "toe-to-heel" steps, where the shank-frame CoP runs backwards. Nothing is deleted. Participants, sides, and steps carry cascading `Is_included` flags.
 4. **Fit**: `create_IPD_table` fits a circular arc to each leg's pooled point cloud. The first and last 15 of the 101 time-normalized samples of every step are discarded. The fit uses Coope's linear least squares for the initial guess, then `fminunc` on the squared radial residuals. The result is one `IPDTable` row per leg.
 5. **Analyze and plot**: the plotting methods, the analysis scripts, and the `+PROST/+lme` package.
@@ -151,7 +151,7 @@ load(fullfile(toolbox_root, 'example_datasets', 'Dataset_2.mat'))
 
 % Each row pairs an in-memory dataset struct with a name, in either order
 load_list = {Dataset_1, "Dataset 1"; Dataset_2, "Dataset 2"};
-analyzer = PROST.PROSTAnalyzer(load_list, toolbox_root);
+analyzer = PROST.PROSTAnalyzer(load_list);
 
 analyzer.clean_data();          % automatic bad-step detection; pass a PROSTDatasetList to exclude more
 analyzer.create_IPD_table();    % fit one circular arc per leg
@@ -232,7 +232,7 @@ All methods belong to `PROSTAnalyzer`. Run `help PROST.PROSTAnalyzer.<method>` f
 | `plot_summary_histogram()` | Count histograms stacked by dataset, with pooled and per-dataset median/IQR and literature reference values |
 | `plot_speed_distribution()` | Histograms of measured walking speed per dataset, optionally split by speed condition |
 
-Plotters take name-value options (`arguments` blocks). They share the save options `show`, `append`, `overwrite`, `file_type` (a list such as `["pdf" "svg" "jpeg" "fig"]`), `prepare`, and `prepare_options`.
+Plotters take name-value options (`arguments` blocks). They share the save options `show`, `append`, `overwrite`, `file_type` (a list such as `["pdf" "svg" "jpeg" "fig"]`), `prepare`, `prepare_options`, and `figures_folder`. Saved figures go to `<figures_folder>/<plot sub-folder>`; by default `figures_folder` is `<toolbox root>/figures/ROS Analysis`, where the toolbox root is that of the PROST package on the MATLAB path.
 
 ### Data Access Methods
 
@@ -252,8 +252,7 @@ Plotters take name-value options (`arguments` blocks). They share the save optio
 |----------|---------|
 | `add_dataset(dataset_name, dataset)` | Add a dataset |
 | `delete_dataset(dataset_id)` | Remove a dataset |
-| `set_dataset(dataset_id, dataset)`, `set_dataset_name(dataset_id, name)` | Replace a dataset or rename it |
-| `add_to_ignore(...)`, `delete_from_ignore(...)`, `is_ignored(...)` | Manage the exclusion list |
+| `set_dataset(dataset_id, dataset)`, `set_dataset_name(dataset_id, name)` | Replace a dataset or rename it || `add_to_ignore(...)`, `delete_from_ignore(...)`, `is_ignored(...)` | Manage the exclusion list |
 | `dataset_exists`, `participant_exists`, `is_in_IPD_table`, `has_medial` | Queries |
 
 ## Utilities

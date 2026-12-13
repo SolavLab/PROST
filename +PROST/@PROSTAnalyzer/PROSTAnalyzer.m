@@ -83,22 +83,18 @@ classdef PROSTAnalyzer < handle
     properties(Access=private)
         DataRecordsIDLookup = configureDictionary("double", "double"); % Lookup for data records dataset_id -> index
         PointClouds = {}; % Cell array of all point clouds.
-        Toolbox_root = '';
         FirstUniqueDatasetId = 1; % Counter for generating unique dataset IDs.
     end
     %% PUBLIC METHODS
     methods
-        function [obj, dataset_ids] = PROSTAnalyzer(load_list, toolbox_root)
+        function [obj, dataset_ids] = PROSTAnalyzer(load_list, toolbox_root) %#ok<INUSD> deprecated, kept so old calls still work
         %PROSTAnalyzer Constructor
         % Input :
         %   load_list - a cell array where each row pairs an in-memory dataset
         %               struct with its name, in either order
         %               Example:
         %               {Dataset_1, "Dataset 1"; "Dataset 2", Dataset_2}
-        %   toolbox_root - the root path where the toolbox is saved for internal 
-        %                  use. By default
-        %                  opens a UI directory window that asks you where the
-        %                  toolbox is located in the file system.
+        %   toolbox_root - deprecated and ignored (warns if given).
 
             % Pre Initialization
             summary_var_types = {'doublenan',  'string',       'string',       'string',  'doublenan',      'string',      'string',      'doublenan', 'doublenan', 'doublenan',   'doublenan',  'doublenan', 'doublenan', 'cellstr',          'doublenan',       'doublenan', 'doublenan',      'categorical',        'logical',    'doublenan',               'doublenan',        'doublenan',     'doublenan'};
@@ -107,10 +103,10 @@ classdef PROSTAnalyzer < handle
             summary_n_cols = numel(summary_var_names);
             obj.IgnoreObject = PROST.PROSTDatasetList(); % List of ignored trials
 
-            if nargin < 2 || isempty(toolbox_root)
-                obj.Toolbox_root = uigetdir([], "Where is the toolbox saved?");
-            else
-                obj.Toolbox_root = toolbox_root;
+            if nargin >= 2
+                PROST.PROSTWarning.warn("Toolbox_root", "Deprecated", ...
+                    "The toolbox_root argument is deprecated and ignored; " + ...
+                    "see the figures_folder option of the plot methods.");
             end
 
             if nargin == 0 || isempty(load_list)

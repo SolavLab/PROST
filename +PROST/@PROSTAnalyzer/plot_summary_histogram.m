@@ -29,8 +29,8 @@ function [fig, summary] = plot_summary_histogram(obj, var_name, normalizer_name,
 %   zero_line - whether to draw a line at zero. Default: true for the signed
 %               variables Center_horizontal, Center_vertical, Ang_start and
 %               Ang_end, false otherwise.
-%   show, append, overwrite, file_type, prepare, prepare_options - the shared
-%       figure save options; see plot_stats.
+%   show, append, overwrite, file_type, prepare, prepare_options,
+%       figures_folder - the shared figure save options; see plot_stats.
 %
 % Output :
 %   fig - the figure handle.
@@ -54,6 +54,7 @@ function [fig, summary] = plot_summary_histogram(obj, var_name, normalizer_name,
         save_opts.file_type      (1, :) string {mustBeMember(save_opts.file_type, ["fig" "jpg"  "jpeg" "png" "tif" "tiff" "tiffn" "gif" "pdf" "emf" "meta" "eps" "epsc" "eps2" "epsc2" "svg"])} = "fig"
         save_opts.prepare        (1, 1) matlab.lang.OnOffSwitchState = true
         save_opts.prepare_options = struct([])
+        save_opts.figures_folder (1, 1) string = ""
     end
 
     % Data: one value and one group per leg
@@ -124,7 +125,7 @@ function [fig, summary] = plot_summary_histogram(obj, var_name, normalizer_name,
 
     % Save figure
     if ~save_opts.show
-        figure_path = fullfile(obj.Toolbox_root, "figures/ROS Analysis/Stat Plots");
+        figure_path = figures_path(save_opts.figures_folder, "Stat Plots");
         PROST.utils.save_figure(fig, figure_path, file_type=save_opts.file_type, ...
             append=save_opts.append, overwrite=save_opts.overwrite, ...
             prepare=save_opts.prepare, prepare_options=save_opts.prepare_options);

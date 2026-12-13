@@ -36,6 +36,8 @@ function [fig, correlations] = plot_predictors_vs_responses(obj, predictors_list
 %   overwrite - whether to replace an existing file with the same name instead
 %               of saving a new file with an incremented "_a", "_b", ... suffix.
 %               Ignored when append is on. Default: false.
+%   figures_folder - the folder to save the figures in, under the sub-folder
+%                    of this plot. Default: "" (<toolbox root>/figures/ROS Analysis).
 %   filter - the type of filter to use on the data. Either 'none', 'outlier' or
 %            'winsor'.
 %   filter_options - a struct of filter specific options.
@@ -73,6 +75,7 @@ function [fig, correlations] = plot_predictors_vs_responses(obj, predictors_list
         save_opts.file_type      (1, :) string {mustBeMember(save_opts.file_type, ["fig" "jpg"  "jpeg" "png" "tif" "tiff" "tiffn" "gif" "pdf" "emf" "meta" "eps" "epsc" "eps2" "epsc2" "svg"])} = "fig"
         save_opts.prepare        (1, 1) matlab.lang.OnOffSwitchState = true
         save_opts.prepare_options = struct([])
+        save_opts.figures_folder (1, 1) string = ""
     end
     arguments
         filt_opts.filter           = "none"
@@ -326,7 +329,7 @@ function [fig, correlations] = plot_predictors_vs_responses(obj, predictors_list
         % Save figures
         if ~show
             drawnow
-            file_path = fullfile(obj.Toolbox_root, "figures/ROS Analysis/Predictors vs Responses");
+            file_path = figures_path(save_opts.figures_folder, "Predictors vs Responses");
             PROST.utils.save_figure(fig(fig_counter), file_path, file_type=file_type, append=append, overwrite=overwrite, prepare=prepare, prepare_options=prepare_options);
             fprintf("Saved figure...\n")
         end

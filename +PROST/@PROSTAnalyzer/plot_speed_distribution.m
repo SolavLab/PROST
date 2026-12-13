@@ -32,6 +32,8 @@ function [fig, speed_table] = plot_speed_distribution(obj, dataset_ids, opts, sa
 %   overwrite - whether to replace an existing file with the same name instead
 %               of saving a new file with an incremented "_a", "_b", ... suffix.
 %               Ignored when append is on. Default: false.
+%   figures_folder - the folder to save the figures in, under the sub-folder
+%                    of this plot. Default: "" (<toolbox root>/figures/ROS Analysis).
 %   prepare - if show = 'off', whether to prepare the figure for publication
 %             when saving (see prep_figure_for_publish utils function).
 %             Default: true.
@@ -57,6 +59,7 @@ function [fig, speed_table] = plot_speed_distribution(obj, dataset_ids, opts, sa
         save_opts.file_type      (1, :) string {mustBeMember(save_opts.file_type, ["fig" "jpg"  "jpeg" "png" "tif" "tiff" "tiffn" "gif" "pdf" "emf" "meta" "eps" "epsc" "eps2" "epsc2" "svg"])} = "fig"
         save_opts.prepare        (1, 1) matlab.lang.OnOffSwitchState = true
         save_opts.prepare_options = struct([])
+        save_opts.figures_folder (1, 1) string = ""
     end
 
     speed_table = obj.get_step_speeds(dataset_ids);
@@ -122,7 +125,7 @@ function [fig, speed_table] = plot_speed_distribution(obj, dataset_ids, opts, sa
 
     % Save figure
     if ~save_opts.show
-        figure_path = fullfile(obj.Toolbox_root, "figures/ROS Analysis/Stat Plots");
+        figure_path = figures_path(save_opts.figures_folder, "Stat Plots");
         PROST.utils.save_figure(fig, figure_path, file_type=save_opts.file_type, append=save_opts.append, ...
             overwrite=save_opts.overwrite, prepare=save_opts.prepare, prepare_options=save_opts.prepare_options);
         fprintf("Saved figures...\n")

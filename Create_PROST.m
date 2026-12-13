@@ -45,7 +45,7 @@ load_list = {Dataset_1, "Dataset 1"; ...
 n_datasets = size(load_list, 1);
 
 %% Create ROS analysis object
-[PROSTAnalyzer, dataset_ids] = PROST.PROSTAnalyzer(load_list, toolbox_root);
+[PROSTAnalyzer, dataset_ids] = PROST.PROSTAnalyzer(load_list);
 Dataset_1_ID = dataset_ids(1);
 Dataset_2_ID = dataset_ids(2);
 Dataset_3_ID = dataset_ids(3);

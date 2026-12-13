@@ -57,6 +57,8 @@ function [fig_data, fig_qq, stats] = plot_stats(obj, var_name, normalizer_name, 
 %   overwrite - whether to replace an existing file with the same name instead
 %               of saving a new file with an incremented "_a", "_b", ... suffix.
 %               Ignored when append is on. Default: false.
+%   figures_folder - the folder to save the figures in, under the sub-folder
+%                    of this plot. Default: "" (<toolbox root>/figures/ROS Analysis).
 %   prepare - if show = 'off', whether to prepare figures for publication when
 %             saving. This sets figure size and fonts according to preset
 %             values. Specified as 'on' or 'off', or as numeric or logical 1 
@@ -95,6 +97,7 @@ function [fig_data, fig_qq, stats] = plot_stats(obj, var_name, normalizer_name, 
         save_opts.file_type      (1, :) string {mustBeMember(save_opts.file_type, ["fig" "jpg"  "jpeg" "png" "tif" "tiff" "tiffn" "gif" "pdf" "emf" "meta" "eps" "epsc" "eps2" "epsc2" "svg"])} = "fig"
         save_opts.prepare        (1, 1) matlab.lang.OnOffSwitchState = true
         save_opts.prepare_options = struct([])
+        save_opts.figures_folder (1, 1) string = ""
     end
     arguments
         hist_opts.?matlab.graphics.chart.primitive.Histogram
@@ -357,7 +360,7 @@ function [fig_data, fig_qq, stats] = plot_stats(obj, var_name, normalizer_name, 
 
     % Save figures
     if ~show
-        figure_path = fullfile(obj.Toolbox_root, "figures/ROS Analysis/Stat Plots");
+        figure_path = figures_path(save_opts.figures_folder, "Stat Plots");
         PROST.utils.save_figure(fig_data, figure_path, file_type=file_type, append=append, overwrite=overwrite, prepare=prepare, prepare_options=prepare_options);
         if qqplot_flag
             PROST.utils.save_figure(fig_qq, figure_path, file_type=file_type, append=append, overwrite=overwrite, prepare=prepare, prepare_options=prepare_options);
