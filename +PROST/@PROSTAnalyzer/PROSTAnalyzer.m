@@ -86,9 +86,6 @@ classdef PROSTAnalyzer < handle
         Toolbox_root = '';
         FirstUniqueDatasetId = 1; % Counter for generating unique dataset IDs.
     end
-    properties(Constant, Access=private)
-        DEBUG = true;
-    end
     %% PUBLIC METHODS
     methods
         function [obj, dataset_ids] = PROSTAnalyzer(load_list, toolbox_root)
@@ -185,19 +182,6 @@ classdef PROSTAnalyzer < handle
         % [fig, summary] = plot_summary_histogram(obj, var_name, normalizer_name, opts, save_opts);
         % set_dataset(obj, dataset_id, dataset);
         % set_dataset_name(obj, dataset_id, dataset_name);
-    end
-
-    methods(Access=public, Hidden, Sealed)
-         function val = debug(obj, name)
-            arguments
-                obj
-                name    {mustBeMember(name, ["DataRecordsIDLookup", "PointClouds", "Toolbox_root" "FirstUniqueDatasetId"])}
-            end
-            if ~obj.DEBUG
-                error("Debugging disabled");
-            end
-            val = obj.(name);
-        end
     end
 
     %% PRIVATE METHODS

@@ -285,7 +285,8 @@ for particpant_num=participants
                     if ME.identifier == 'MATLAB:badsubscript'
                         continue;
                     else
-                        disp("DEBUG!!!")
+                        warning("Unexpected error (%s) while looking up the processed-original trial of %s, %s step %d: %s", ...
+                            ME.identifier, participant_name, side, s_idx, ME.message)
                     end
                 end % try
                 test_trials(end+1, :) = {trial_num, step_num};
