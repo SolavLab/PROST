@@ -327,4 +327,5 @@ For the software version, use the metadata in [CITATION.cff](CITATION.cff). GitH
 
 ## Version History
 
+- **v1.1.0**: `plot_summary_histogram`; `figures_folder` save option on all plot methods; the `Toolbox_root` property is removed (the toolbox is found from the PROST package on the MATLAB path) and the constructor's `toolbox_root` argument is deprecated and ignored; debug code removed; `PROSTAnalyzer.mat` and the analysis results regenerated in MATLAB R2024b with provenance (numbers unchanged).
 - **v1.0.0**: Initial public release.

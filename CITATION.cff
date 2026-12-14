@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use PROST, please cite the accompanying paper (preferred-citation) and the software version you used."
 title: "PROST: Public ROS Toolbox"
-version: 1.0.0
-# TODO: Zenodo DOI of the v1.0.0 release
+version: 1.1.0
+date-released: "2026-12-14"
+# TODO: Zenodo DOI of the v1.1.0 release
 # doi: 10.5281/zenodo.TODO
 license: GPL-3.0-or-later
 repository-code: "https://github.com/SolavLab/PROST"
