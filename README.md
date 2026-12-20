@@ -308,7 +308,10 @@ Source data files remain under their original licenses. The PROST code license d
 
 If you use PROST, please cite:
 
-> Reichsbouscher C, Solav D. PROST: An Open Toolbox, Harmonised Multi-Lab Dataset, and Meta-Analysis of Ankle-Foot Roll-Over Shape. *Journal TODO*, year TODO. doi:TODO
+> Reichsbouscher C, Solav D. PROST: An Open Toolbox, Harmonised Multi-Lab Dataset, and Meta-Analysis of Ankle-Foot Roll-Over Shape. *bioRxiv*, 2026. doi:[10.64898/2026.11.05.764655](https://doi.org/10.64898/2026.11.05.764655)
+
+<!-- TODO: replace with the journal article once published -->
+
 
 <!-- TODO: add the Zenodo DOI of the release -->
 For the software version, use the metadata in [CITATION.cff](CITATION.cff). GitHub shows it under "Cite this repository".

@@ -19,20 +19,23 @@ authors:
   - family-names: Reichsbouscher
     given-names: Chen
     affiliation: "Faculty of Mechanical Engineering, Technion – Israel Institute of Technology"
-    # orcid: "https://orcid.org/TODO"
+    orcid: "https://orcid.org/0009-0002-6554-7712"
   - family-names: Solav
     given-names: Dana
     affiliation: "Faculty of Mechanical Engineering, Technion – Israel Institute of Technology"
-    # orcid: "https://orcid.org/TODO"
+    orcid: "https://orcid.org/0000-0003-3215-0401"
 preferred-citation:
   type: article
   title: "PROST: An Open Toolbox, Harmonised Multi-Lab Dataset, and Meta-Analysis of Ankle-Foot Roll-Over Shape"
   authors:
     - family-names: Reichsbouscher
       given-names: Chen
+      orcid: "https://orcid.org/0009-0002-6554-7712"
     - family-names: Solav
       given-names: Dana
-  # TODO: journal, year, and DOI once published
-  # journal: "TODO"
-  # year: TODO
-  # doi: "TODO"
+      orcid: "https://orcid.org/0000-0003-3215-0401"
+  # The bioRxiv preprint until the journal version exists.
+  # TODO: replace journal, year and DOI with the journal article once published
+  journal: "bioRxiv"
+  year: 2026
+  doi: "10.64898/2026.11.05.764655"

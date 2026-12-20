@@ -1,4 +1,4 @@
-% % 11.01.2026, Chen Reichsbouscher TODO: make sure credit is ok
+% 11.01.2026, Chen Reichsbouscher
 %
 % Modified from ExampleCode_LoadStruct_PlotTimeNormVar_v1.m:
 % 19.09.2023, Lizeth Sloot, Heidelberg University / Newcastle University.
