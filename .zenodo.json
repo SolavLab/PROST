@@ -1,0 +1,60 @@
+{
+  "upload_type": "software",
+  "title": "PROST: Public ROS Toolbox",
+  "version": "1.1.1",
+  "creators": [
+    {
+      "name": "Reichsbouscher, Chen",
+      "affiliation": "Faculty of Mechanical Engineering, Technion – Israel Institute of Technology",
+      "orcid": "0009-0002-6554-7712"
+    },
+    {
+      "name": "Solav, Dana",
+      "affiliation": "Faculty of Mechanical Engineering, Technion – Israel Institute of Technology",
+      "orcid": "0000-0003-3215-0401"
+    }
+  ],
+  "description": "<p>PROST (Public ROS Toolbox) is an open-source MATLAB toolbox for computing the ankle-foot roll-over shape (ROS): the sagittal-plane path of the centre of pressure during stance, expressed in a shank-based coordinate system. It harmonises four public gait datasets (249 participants, 5,667 stance phases), fits a circular arc to each leg's ROS, and performs a one-stage individual participant data meta-analysis with linear mixed-effects models.</p><p>This archive is a snapshot of the GitHub release. It contains the code, the build scripts and source data of the four datasets, and the saved analysis results (<code>*_Results.mat</code>). The results were built at commit <code>d841437</code> in MATLAB R2024b Update 7; v1.1.1 contains no code change since then.</p><p><code>PROSTAnalyzer.mat</code> appears in this archive only as a Git LFS pointer, which gives its SHA-256 and size. The file itself, with the four harmonised <code>Dataset_N.mat</code> files, is in the PROST data record, doi:10.5281/zenodo.25490370.</p><p>Licences: code GPL-3.0-or-later; derived data and results CC BY 4.0; source data under their original licences (CC0 1.0 for Datasets 1, 3 and 4; CC BY 4.0 for Dataset 2), as listed in <code>example_datasets/README.md</code>.</p>",
+  "license": "gpl-3.0-or-later",
+  "access_right": "open",
+  "keywords": [
+    "roll-over shape",
+    "gait",
+    "biomechanics",
+    "centre of pressure",
+    "individual participant data meta-analysis",
+    "MATLAB"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.64898/2026.11.05.764655",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25490370",
+      "relation": "isSupplementedBy",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.c.4923162.v1",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.7734767.v8",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.c.4494755.v1",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.c.6503791.v1",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}

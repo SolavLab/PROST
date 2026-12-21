@@ -2,7 +2,7 @@
 
 PROST harmonises four publicly available gait datasets. Each `DatasetN/` folder holds a build script (`build_Dataset_N.m`) that converts the published source files into the common `Dataset_N.mat` structure, plus validation scripts in `tests/`. The structure is documented in [DATASET_FORMAT.md](../DATASET_FORMAT.md).
 
-The built `Dataset_N.mat` files are **not** distributed (they are gitignored). Build them locally from the source data.
+The built `Dataset_N.mat` files are **not** in this repository (they are gitignored). Download them from the PROST data record on Zenodo, [doi:10.5281/zenodo.25490370](https://doi.org/10.5281/zenodo.25490370), into `example_datasets/`, or build them locally from the source data.
 
 ## Sources and licenses
 
@@ -17,7 +17,7 @@ Licenses are as stated on the figshare records.
 
 **The source data files in these folders remain under their original licenses above, not the PROST code license.** Dataset 2 is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). PROST redistributes it with modifications: it restructures and harmonises the data into the PROST format, as described in the build script. If you use any of these datasets, please cite the original publication.
 
-Derived data produced by PROST (`PROSTAnalyzer.mat` and the `*_Results.mat` files at the repository root) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Derived data produced by PROST (`PROSTAnalyzer.mat` and the `*_Results.mat` files at the repository root, and the built `Dataset_N.mat` in the Zenodo data record) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Third-party example code included with the source data, such as `Dataset3/Data Files/CalcAngle.m` and `walking_fig.m`, and code adapted from the Dataset 4 example scripts by L. H. Sloot, keeps its original attribution.
 

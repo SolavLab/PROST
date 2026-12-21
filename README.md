@@ -44,22 +44,19 @@ The methodology is described in the accompanying paper (see [Citation](#citation
 - Optimization Toolbox™ (circular-arc fit)
 - Statistics and Machine Learning Toolbox™ (mixed-effects models, distribution fitting, bootstrap)
 - Signal Processing Toolbox™ (only needed to rebuild Dataset 4)
-- [Git LFS](https://git-lfs.com) (to download `PROSTAnalyzer.mat`)
+- [Git LFS](https://git-lfs.com) (optional: only to download `PROSTAnalyzer.mat` from GitHub instead of Zenodo; see [Getting the Data](#getting-the-data))
 
 Rebuilding Datasets 2 and 4 from C3D files uses the bundled ezc3d MEX files. These are Windows-only (`.mexw64`). See [Third-Party Code](#third-party-code).
 
 ### Setup
 
-1. Clone the repository and fetch the Git LFS files:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/SolavLab/PROST.git
-   cd PROST
-   git lfs install
-   git lfs pull
    ```
 
-   The repository includes several GB of source data, so cloning takes a while.
+   The repository includes several GB of source data, so cloning takes a while. To get the saved analyzer `PROSTAnalyzer.mat` and the built datasets, see [Getting the Data](#getting-the-data).
 
 2. Add the repository root to the MATLAB path. The `+PROST` package only needs its parent folder on the path, so `genpath` is not required:
 
@@ -73,8 +70,15 @@ Rebuilding Datasets 2 and 4 from C3D files uses the bundled ezc3d MEX files. The
 
 There are two starting points.
 
-- **Reproduce the analyses from the saved analyzer.** `PROSTAnalyzer.mat` (~115 MB, Git LFS) holds the fully built, cleaned, and fitted `PROSTAnalyzer` object. After `git lfs pull`, the analysis scripts run directly from it.
-- **Rebuild from the source data.** The built `example_datasets/Dataset_N.mat` files are not distributed. Build them with the scripts in `example_datasets/DatasetN/`, following [example_datasets/README.md](example_datasets/README.md), and then run `Create_PROST`. For **Datasets 2 and 4**, run `convert_c3d_to_mat.m` before `build_Dataset_N.m`.
+- **Reproduce the analyses from the saved analyzer.** `PROSTAnalyzer.mat` (~115 MB) holds the fully built, cleaned, and fitted `PROSTAnalyzer` object. Download it from the PROST data record on Zenodo, [doi:10.5281/zenodo.25490370](https://doi.org/10.5281/zenodo.25490370), into the repository root. Alternatively, fetch it from this repository through Git LFS, from the repository folder (if Git LFS is already set up on your machine, `git clone` has fetched it already):
+
+  ```bash
+  git lfs install
+  git lfs pull
+  ```
+
+  The analysis scripts then run directly from it.
+- **Rebuild from the built datasets or the source data.** The built `example_datasets/Dataset_N.mat` files are not in this repository. Download them from the same Zenodo record into `example_datasets/`, or build them with the scripts in `example_datasets/DatasetN/`, following [example_datasets/README.md](example_datasets/README.md). Then run `Create_PROST`. For **Datasets 2 and 4**, run `convert_c3d_to_mat.m` before `build_Dataset_N.m`.
 
 ## Quick Start
 
@@ -180,7 +184,7 @@ PROST/
 ├── Center_Mixed_Effects_Model.m      # LME analysis: horizontal arc centre
 ├── Distribution_By_Dataset.m         # Per-dataset distributions
 ├── Count_Valid_Participants_Steps.m  # Cohort counts
-├── PROSTAnalyzer.mat                 # Saved analyzer (Git LFS)
+├── PROSTAnalyzer.mat                 # Saved analyzer (Git LFS, or downloaded from Zenodo)
 ├── *_Results.mat                     # Saved analysis results
 ├── DATASET_FORMAT.md                 # Structure of Dataset_N.mat
 ├── CITATION.cff
@@ -195,7 +199,7 @@ PROST/
 ├── example_datasets/
 │   ├── README.md                     # Sources, licenses, build steps
 │   ├── Dataset1/ … Dataset4/         # Source data, build scripts, tests/
-│   └── Dataset_N.mat                 # Built locally (gitignored)
+│   └── Dataset_N.mat                 # Built locally or downloaded from Zenodo (gitignored)
 ├── figures/                          # Saved figures
 └── lib-ext/
     └── ezc3d_matlab/                 # Third-party C3D reader (MIT)
@@ -252,7 +256,8 @@ Plotters take name-value options (`arguments` blocks). They share the save optio
 |----------|---------|
 | `add_dataset(dataset_name, dataset)` | Add a dataset |
 | `delete_dataset(dataset_id)` | Remove a dataset |
-| `set_dataset(dataset_id, dataset)`, `set_dataset_name(dataset_id, name)` | Replace a dataset or rename it || `add_to_ignore(...)`, `delete_from_ignore(...)`, `is_ignored(...)` | Manage the exclusion list |
+| `set_dataset(dataset_id, dataset)`, `set_dataset_name(dataset_id, name)` | Replace a dataset or rename it |
+| `add_to_ignore(...)`, `delete_from_ignore(...)`, `is_ignored(...)` | Manage the exclusion list |
 | `dataset_exists`, `participant_exists`, `is_in_IPD_table`, `has_medial` | Queries |
 
 ## Utilities
@@ -316,10 +321,12 @@ If you use PROST, please cite:
 <!-- TODO: add the Zenodo DOI of the release -->
 For the software version, use the metadata in [CITATION.cff](CITATION.cff). GitHub shows it under "Cite this repository".
 
+The built datasets and `PROSTAnalyzer.mat` are archived on Zenodo: [doi:10.5281/zenodo.25490370](https://doi.org/10.5281/zenodo.25490370).
+
 ## License
 
 - **Code**: GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE). Copyright (c) 2026 SoBIG - Technion.
-- **Derived data** (`PROSTAnalyzer.mat`, `*_Results.mat`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Derived data** (`PROSTAnalyzer.mat`, `*_Results.mat`, and the built `Dataset_N.mat` on Zenodo): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Source datasets**: their original licenses. See [Data Sources and Licenses](#data-sources-and-licenses).
 - **Third-party code** (`lib-ext/`): its own license. See [Third-Party Code](#third-party-code).
 
@@ -330,5 +337,6 @@ For the software version, use the metadata in [CITATION.cff](CITATION.cff). GitH
 
 ## Version History
 
+- **v1.1.1**: No code change. Adds the Dataset 2 licence file, author ORCIDs and the preprint citation, the per-participant ROS supplement (`figures/ROS Analysis/ROS Plots/Per_Participant_ROS_300dpi.pdf`), and Zenodo archiving (`.zenodo.json`); the built `Dataset_N.mat` and `PROSTAnalyzer.mat` are in a Zenodo data record. The saved results are those of v1.1.0 (built at `d841437`, MATLAB R2024b).
 - **v1.1.0**: `plot_summary_histogram`; `figures_folder` save option on all plot methods; the `Toolbox_root` property is removed (the toolbox is found from the PROST package on the MATLAB path) and the constructor's `toolbox_root` argument is deprecated and ignored; debug code removed; `PROSTAnalyzer.mat` and the analysis results regenerated in MATLAB R2024b with provenance (numbers unchanged).
 - **v1.0.0**: Initial public release.
