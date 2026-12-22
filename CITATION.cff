@@ -3,8 +3,15 @@ message: "If you use PROST, please cite the accompanying paper (preferred-citati
 title: "PROST: Public ROS Toolbox"
 version: 1.1.1
 date-released: "2026-12-21"
-# TODO: Zenodo DOI of the v1.1.1 release (known only after the GitHub Release is archived)
-# doi: 10.5281/zenodo.TODO
+# Zenodo DOI of this version (v1.1.1); update it with every release
+doi: 10.5281/zenodo.25492634
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25492633
+    description: "All versions of PROST on Zenodo (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.25490370
+    description: "The harmonised datasets and PROSTAnalyzer.mat of v1.1.1 (Zenodo data record)"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/SolavLab/PROST"
 type: software

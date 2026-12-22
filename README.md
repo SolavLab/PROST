@@ -1,5 +1,7 @@
 # PROST Toolbox
 
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25492633.svg)](https://doi.org/10.5281/zenodo.25492633) [![Data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25490369.svg)](https://doi.org/10.5281/zenodo.25490369)
+
 **PROST** (Public ROS Toolbox) is an open-source MATLAB toolbox for computing the ankle-foot **roll-over shape (ROS)**. The ROS is the sagittal-plane path of the centre of pressure (CoP) during the stance phase of walking, expressed in a shank-based coordinate system.
 
 PROST works from four public gait datasets collected in independent laboratories. It harmonises their marker trajectories, ground reaction forces, and CoP data into a common representation: 249 participants and 5,667 stance phases. For each participant leg, it fits a circular arc to the pooled ROS of all that leg's stance phases. The arc parameters are the radius, centre, start and end angles, and arc length. They form a leg-level individual participant data (IPD) table, which the toolbox uses for a one-stage IPD meta-analysis with linear mixed-effects models.
@@ -318,10 +320,13 @@ If you use PROST, please cite:
 <!-- TODO: replace with the journal article once published -->
 
 
-<!-- TODO: add the Zenodo DOI of the release -->
-For the software version, use the metadata in [CITATION.cff](CITATION.cff). GitHub shows it under "Cite this repository".
+To cite the software version you used, cite its Zenodo record. For v1.1.1:
 
-The built datasets and `PROSTAnalyzer.mat` are archived on Zenodo: [doi:10.5281/zenodo.25490370](https://doi.org/10.5281/zenodo.25490370).
+> Reichsbouscher C, Solav D. PROST: Public ROS Toolbox, version 1.1.1. Zenodo, 2026. doi:[10.5281/zenodo.25492634](https://doi.org/10.5281/zenodo.25492634)
+
+The same metadata is in [CITATION.cff](CITATION.cff), which GitHub shows under "Cite this repository". The DOI of all versions is [10.5281/zenodo.25492633](https://doi.org/10.5281/zenodo.25492633).
+
+The built datasets and `PROSTAnalyzer.mat` are archived on Zenodo: [doi:10.5281/zenodo.25490370](https://doi.org/10.5281/zenodo.25490370) (v1.1.1; all versions: [doi:10.5281/zenodo.25490369](https://doi.org/10.5281/zenodo.25490369)).
 
 ## License
 
